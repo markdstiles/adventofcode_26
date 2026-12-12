@@ -151,19 +151,14 @@ impl PartialOrd for Square {
 }
 
 fn find_squares(vertices: &Vec<Vertex>, max_width: usize, max_height: usize) -> Vec<Square> {
-    let mut cols: Vec<HashSet<usize>> = vec![];
     let mut rows: Vec<HashSet<usize>> = vec![];
-
-    for _ in 0..max_width {
-        cols.push(HashSet::new());
-    }
 
     for _ in 0..max_height {
         rows.push(HashSet::new());
     }
 
-    //Map vertices into column and row hashsets for fast lookup
-    map_vertices(vertices, &mut cols, &mut rows);
+    //Map vertices into row hashset for fast lookup
+    map_vertices(vertices,&mut rows);
 
     //Sort vertices, search left to right, top to bottom
     let mut sorted: Vec<Vertex> = vertices.iter().copied().collect();
@@ -198,27 +193,21 @@ fn find_squares(vertices: &Vec<Vertex>, max_width: usize, max_height: usize) -> 
     squares
 }
 
-fn map_vertices(vertices: &Vec<Vertex>, cols: &mut Vec<HashSet<usize>>, rows: &mut Vec<HashSet<usize>>) {
+fn map_vertices(vertices: &Vec<Vertex>, rows: &mut Vec<HashSet<usize>>) {
     for vertex in vertices {
-        cols[vertex.x as usize].insert(vertex.y);
         rows[vertex.y as usize].insert(vertex.x);
     }
 }
 
 fn find_rotated_squares(vertices: &Vec<Vertex>, max_width: usize, max_height: usize) -> Vec<Square> {
-    let mut cols: Vec<HashSet<usize>> = vec![];
     let mut rows: Vec<HashSet<usize>> = vec![];
-
-    for _ in 0..max_width {
-        cols.push(HashSet::new());
-    }
 
     for _ in 0..max_height {
         rows.push(HashSet::new());
     }
 
-    //Map vertices into column and row hashsets for fast lookup
-    map_vertices(vertices, &mut cols, &mut rows);
+    //Map vertices into row hashset for fast lookup
+    map_vertices(vertices, &mut rows);
 
     let mut squares: HashSet<Square> = HashSet::new();
 
