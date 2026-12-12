@@ -106,6 +106,7 @@ fn top3_total_test() {
     assert_eq!(get_top3_total(&ids), 186276 as i64);
 }
 
+#[test]
 fn bottom3_total_test() {
     let ids: Vec<i16> = vec![
         57,

@@ -95,7 +95,7 @@ fn count_waypoints(route: &String) -> HashMap<char, i64> {
 
 fn get_part2_distance(route: &String) -> i64 {
     let max_len = 6;
-    let mut total_distance = 0;
+    let mut total_distance;
     let waypoint_counts = count_waypoints(&route);
     let mut last_waypoint = 'r';
 
